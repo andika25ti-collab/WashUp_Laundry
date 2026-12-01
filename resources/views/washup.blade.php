@@ -27,7 +27,11 @@
             <a class="nav-link" href="#layanan">Layanan</a>
             <a class="nav-link" href="#cara-kerja">Cara kerja</a>
             <a class="nav-link" href="#harga">Harga</a>
+<<<<<<< HEAD
             <a class="login-cta" href="{{ route('login') }}">Login</a>
+=======
+            <a class="login-cta" href="{{ route('admin.dashboard') }}">Login</a>
+>>>>>>> origin/main
             <a class="nav-cta" href="#pesan">Atur penjemputan <span aria-hidden="true">↗</span></a>
         </nav>
     </header>

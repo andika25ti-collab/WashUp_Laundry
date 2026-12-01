@@ -1,5 +1,6 @@
 <?php
 
+<<<<<<< HEAD
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
@@ -30,3 +31,9 @@ Route::view('/user/dashboard', 'user.dashboard')
 Route::view('/courier/dashboard', 'courier.dashboard')
     ->middleware(['auth', 'role:courier'])
     ->name('courier.dashboard');
+=======
+use Illuminate\Support\Facades\Route;
+
+Route::view('/', 'washup')->name('landing');
+Route::view('/admin/dashboard', 'admin.dashboard')->name('admin.dashboard');
+>>>>>>> origin/main

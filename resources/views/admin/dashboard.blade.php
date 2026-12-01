@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="id">
+<<<<<<< HEAD
 @php($adminName = auth()->user()->name)
+=======
+>>>>>>> origin/main
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,8 +30,13 @@
             </a>
 
             <div class="admin-profile">
+<<<<<<< HEAD
                 <span class="profile-avatar">{{ mb_strtoupper(mb_substr($adminName, 0, 1)) }}</span>
                 <span><strong>{{ $adminName }}</strong><small>Panel pengelola</small></span>
+=======
+                <span class="profile-avatar">A</span>
+                <span><strong>Admin WashUp</strong><small>Panel pengelola</small></span>
+>>>>>>> origin/main
             </div>
 
             <p class="sidebar-label">MENU UTAMA</p>
@@ -50,11 +58,15 @@
                 <a class="back-link" href="{{ route('landing') }}">← <span>Kembali ke website</span></a>
                 <div class="topbar-actions">
                     <span class="topbar-date">{{ now()->translatedFormat('l, d F Y') }}</span>
+<<<<<<< HEAD
                     <span class="topbar-role"><span class="profile-avatar profile-avatar-small">{{ mb_strtoupper(mb_substr($adminName, 0, 1)) }}</span><span><strong>{{ $adminName }}</strong><small>Panel pengelola</small></span></span>
                     <form class="logout-form" method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="logout-button" type="submit">Keluar</button>
                     </form>
+=======
+                    <span class="topbar-role"><span class="profile-avatar profile-avatar-small">A</span><span><strong>Admin WashUp</strong><small>Panel pengelola</small></span></span>
+>>>>>>> origin/main
                 </div>
             </header>
 
@@ -67,7 +79,11 @@
                 <section class="page-heading">
                     <div>
                         <p class="eyebrow">WASHUP / PUSAT OPERASIONAL</p>
+<<<<<<< HEAD
                         <h1>Selamat datang, {{ $adminName }} <span>✦</span></h1>
+=======
+                        <h1>Selamat datang, Admin <span>✦</span></h1>
+>>>>>>> origin/main
                         <p>Semua aktivitas laundry dalam satu tampilan.</p>
                     </div>
                     <a class="pickup-action" href="{{ route('landing') }}#layanan"><span aria-hidden="true">＋</span> Lihat layanan</a>

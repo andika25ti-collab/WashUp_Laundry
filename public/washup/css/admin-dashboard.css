@@ -664,6 +664,7 @@ a {
   gap: 25px;
 }
 
+<<<<<<< HEAD
 .logout-form {
   margin: 0;
 }
@@ -687,6 +688,8 @@ a {
   background: #f0f4e9;
 }
 
+=======
+>>>>>>> origin/main
 .topbar-date {
   color: var(--muted);
   font-size: 11px;
