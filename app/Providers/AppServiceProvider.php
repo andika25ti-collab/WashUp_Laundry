@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-<<<<<<< HEAD
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -21,10 +20,4 @@ class AppServiceProvider extends ServiceProvider
             );
         });
     }
-=======
-use Illuminate\Support\ServiceProvider;
-
-class AppServiceProvider extends ServiceProvider
-{
->>>>>>> origin/main
 }

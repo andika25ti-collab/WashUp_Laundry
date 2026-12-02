@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -31,5 +32,20 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_admin' => 'boolean',
         ];
+    }
+
+    public function laundryOrders(): HasMany
+    {
+        return $this->hasMany(LaundryOrder::class);
+    }
+
+    public function assignedLaundryOrders(): HasMany
+    {
+        return $this->hasMany(LaundryOrder::class, 'courier_id');
+    }
+
+    public function pickupLaundryOrders(): HasMany
+    {
+        return $this->hasMany(LaundryOrder::class, 'pickup_courier_id');
     }
 }

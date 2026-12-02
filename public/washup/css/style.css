@@ -173,6 +173,14 @@ select:focus-visible {
   display: none;
 }
 
+.menu-toggle-state {
+  display: none;
+}
+
+.mobile-login {
+  display: none;
+}
+
 .hero {
   display: grid;
   min-height: 610px;
@@ -1261,8 +1269,10 @@ h1 span,
 
   .menu-toggle {
     display: flex;
-    width: 42px;
-    height: 42px;
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -1271,6 +1281,29 @@ h1 span,
     border-radius: 50%;
     background: transparent;
     cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .menu-toggle-state {
+    display: block;
+  }
+
+  .menu-toggle-state:focus-visible + .menu-toggle {
+    outline: 3px solid #6f9c2c;
+    outline-offset: 4px;
+  }
+
+  .mobile-login {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 14px;
+    border: 1px solid rgb(255 255 255 / 45%);
+    border-radius: 999px;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
   }
 
   .menu-toggle span:not(.sr-only) {
@@ -1280,16 +1313,17 @@ h1 span,
     transition: transform 160ms ease;
   }
 
-  .menu-toggle[aria-expanded="true"] span:nth-last-child(2) {
+  .menu-toggle-state:checked + .menu-toggle span:nth-last-child(2) {
     transform: translateY(4px) rotate(45deg);
   }
 
-  .menu-toggle[aria-expanded="true"] span:last-child {
+  .menu-toggle-state:checked + .menu-toggle span:last-child {
     transform: translateY(-4px) rotate(-45deg);
   }
 
   .primary-nav {
     position: absolute;
+    z-index: 1;
     top: 69px;
     right: 0;
     left: 0;
@@ -1301,6 +1335,7 @@ h1 span,
     background: var(--paper);
   }
 
+  .menu-toggle-state:checked ~ .primary-nav,
   .primary-nav.is-open {
     display: flex;
     flex-direction: column;
@@ -1892,6 +1927,7 @@ h1 span,
 @media (max-width: 680px) {
   .site-header {
     min-height: 70px;
+    backdrop-filter: none;
   }
 
   .menu-toggle {
@@ -2130,6 +2166,13 @@ h1 span,
     min-height: 47px;
     justify-content: space-between;
     margin-top: 4px;
+  }
+
+  .motion-ready .intro-reveal,
+  .motion-ready .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

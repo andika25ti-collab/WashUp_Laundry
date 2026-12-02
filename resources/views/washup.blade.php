@@ -18,20 +18,18 @@
             <span>Wash<span class="brand-up">Up</span></span>
         </a>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-            <span class="sr-only">Buka navigasi</span>
+        <a class="mobile-login" href="{{ route('login') }}">Login</a>
+
+        <input class="menu-toggle-state sr-only" id="menu-toggle-state" type="checkbox" aria-label="Menu navigasi" aria-controls="primary-nav">
+        <label class="menu-toggle" for="menu-toggle-state" aria-hidden="true">
             <span></span><span></span>
-        </button>
+        </label>
 
         <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
             <a class="nav-link" href="#layanan">Layanan</a>
             <a class="nav-link" href="#cara-kerja">Cara kerja</a>
             <a class="nav-link" href="#harga">Harga</a>
-<<<<<<< HEAD
             <a class="login-cta" href="{{ route('login') }}">Login</a>
-=======
-            <a class="login-cta" href="{{ route('admin.dashboard') }}">Login</a>
->>>>>>> origin/main
             <a class="nav-cta" href="#pesan">Atur penjemputan <span aria-hidden="true">↗</span></a>
         </nav>
     </header>
@@ -221,5 +219,6 @@
     </footer>
 
     <script src="{{ asset('washup/js/script.js') }}" defer></script>
+    <script src="{{ asset('washup/js/booking.js') }}" defer></script>
 </body>
 </html>

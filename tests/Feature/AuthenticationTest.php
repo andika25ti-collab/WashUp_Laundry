@@ -87,7 +87,31 @@ class AuthenticationTest extends TestCase
             ->assertOk()
             ->assertSee($user->name)
             ->assertSee('user-dashboard.css')
+            ->assertSee(route('user.dashboard').'#pesan', false)
+            ->assertSee('id="booking-form"', false)
+            ->assertSee('WASHUP / PESANAN')
+            ->assertSee('name="pickup_method"', false)
+            ->assertSee('name="service"', false)
+            ->assertSee('washup/js/booking.js')
+            ->assertDontSee(route('landing').'#pesan', false)
             ->assertSee('Belum ada pesanan.');
+    }
+
+    public function test_customer_dashboard_assets_use_the_dev_tunnels_https_url(): void
+    {
+        $host = 'washup-8000.asse.devtunnels.ms';
+
+        $this->actingAs($this->createUser('user'))
+            ->withServerVariables([
+                'HTTP_HOST' => '127.0.0.1:8000',
+                'REMOTE_ADDR' => '127.0.0.1',
+                'HTTP_X_FORWARDED_HOST' => $host,
+                'HTTP_X_FORWARDED_PROTO' => 'https',
+            ])
+            ->get('/user/dashboard')
+            ->assertOk()
+            ->assertSee('href="https://'.$host.'/washup/css/user-dashboard.css"', false)
+            ->assertSee('src="https://'.$host.'/washup/js/booking.js"', false);
     }
 
     public function test_courier_can_log_in_and_open_their_dashboard(): void

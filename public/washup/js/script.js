@@ -1,48 +1,15 @@
-const menuToggle = document.querySelector('.menu-toggle');
+const menuToggle = document.querySelector('#menu-toggle-state');
 const primaryNav = document.querySelector('#primary-nav');
 
-menuToggle.addEventListener('click', () => {
-  const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-  menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-  primaryNav.classList.toggle('is-open', !isExpanded);
+menuToggle.addEventListener('change', () => {
+  primaryNav.classList.toggle('is-open', menuToggle.checked);
 });
 
 primaryNav.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => {
-    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.checked = false;
     primaryNav.classList.remove('is-open');
   });
-});
-
-document.querySelectorAll('[data-service]').forEach((link) => {
-  link.addEventListener('click', () => {
-    document.querySelector('#service-type').value = link.dataset.service;
-  });
-});
-
-const bookingForm = document.querySelector('#booking-form');
-const formStatus = bookingForm.querySelector('.form-status');
-
-bookingForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-
-  const whatsappNumber = bookingForm.dataset.whatsapp.replace(/\D/g, '');
-
-  if (!whatsappNumber) {
-    formStatus.textContent = 'Nomor WhatsApp WashUp belum diatur. Silakan hubungi pemilik laundry untuk memesan.';
-    return;
-  }
-
-  const formData = new FormData(bookingForm);
-  const message = [
-    'Halo WashUp, saya ingin menjadwalkan penjemputan laundry.',
-    `Nama: ${formData.get('nama')}`,
-    `WhatsApp: ${formData.get('telepon')}`,
-    `Alamat: ${formData.get('alamat')}`,
-    `Layanan: ${formData.get('layanan')}`,
-  ].join('\n');
-
-  window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
 });
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

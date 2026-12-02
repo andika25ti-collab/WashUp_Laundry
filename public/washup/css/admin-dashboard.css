@@ -664,7 +664,6 @@ a {
   gap: 25px;
 }
 
-<<<<<<< HEAD
 .logout-form {
   margin: 0;
 }
@@ -688,8 +687,6 @@ a {
   background: #f0f4e9;
 }
 
-=======
->>>>>>> origin/main
 .topbar-date {
   color: var(--muted);
   font-size: 11px;
@@ -1155,6 +1152,177 @@ a {
 .empty-state p {
   max-width: 330px;
   font-size: 9px;
+}
+
+.admin-flash {
+  margin: 12px 0;
+  padding: 11px 14px;
+  border: 1px solid #cfe2ca;
+  border-radius: 8px;
+  background: #eef6e9;
+  color: var(--green);
+  font-size: 12px;
+}
+
+.admin-toast-region {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  display: grid;
+  width: min(390px, calc(100vw - 32px));
+  gap: 10px;
+}
+
+.admin-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid #d5e4ce;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(23 41 34 / 16%);
+  color: var(--green);
+  font-size: 12px;
+}
+
+.admin-toast p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.admin-toast button {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--green);
+  color: var(--white);
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-toast button:hover,
+.admin-toast button:focus-visible {
+  background: var(--green-light);
+}
+
+.admin-order-table-wrap {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.admin-order-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-order-table th,
+.admin-order-table td {
+  padding: 11px 9px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  font-size: 10px;
+}
+
+.admin-order-table th {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.admin-order-table td {
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.admin-order-table td small {
+  display: block;
+  max-width: 220px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.admin-order-status {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-order-status.status-pending {
+  background: #fff1d9;
+  color: #936016;
+}
+
+.admin-order-status.status-processing {
+  background: #e4edf7;
+  color: #315d8a;
+}
+
+.admin-order-status.status-finished {
+  background: #e3f3e8;
+  color: #287044;
+}
+
+.order-action-button {
+  min-height: 29px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--green);
+  color: var(--white);
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.order-action-button:hover,
+.order-action-button:focus-visible {
+  background: var(--green-light);
+}
+
+.order-actions {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+}
+
+.order-delete-button {
+  min-height: 29px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: #fae9e6;
+  color: #a53b2c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.order-delete-button:hover,
+.order-delete-button:focus-visible {
+  background: #f3d5d0;
+}
+
+.order-finished-label {
+  color: #287044;
+  font-size: 9px;
+  font-weight: 700;
 }
 
 .panel-more {

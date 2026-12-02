@@ -1,0 +1,254 @@
+.delivery-tracking-table-row td {
+    padding: 10px 15px 16px;
+    background: #fbfcfa;
+}
+
+.delivery-tracker {
+    max-width: 760px;
+    padding: 13px 15px;
+    border: 1px solid #e6ece5;
+    border-radius: 12px;
+    background: #fff;
+    color: #23352a;
+    text-align: left;
+}
+
+.delivery-tracker-heading,
+.delivery-route-labels {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.delivery-tracker-kicker {
+    margin: 0 0 3px;
+    color: #64816e;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .11em;
+}
+
+.delivery-tracker-heading strong {
+    font-size: 13px;
+}
+
+.delivery-tracker-order {
+    color: #728078;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.delivery-tracker-message,
+.delivery-courier-name {
+    margin: 7px 0;
+    color: #66746b;
+    font-size: 11px;
+}
+
+.delivery-route {
+    position: relative;
+    height: 34px;
+    margin: 13px 9px 5px;
+}
+
+.delivery-route-line {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    left: 0;
+    height: 5px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #e5ece5;
+}
+
+.delivery-route-progress {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: #5e9d69;
+    transition: width 900ms ease;
+}
+
+.delivery-route-point {
+    position: absolute;
+    z-index: 1;
+    top: 9px;
+    width: 15px;
+    height: 15px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #4f895b;
+    box-shadow: 0 0 0 1px #4f895b;
+}
+
+.delivery-route-origin {
+    left: -2px;
+}
+
+.delivery-route-destination {
+    right: -2px;
+    background: #e59a56;
+    box-shadow: 0 0 0 1px #e59a56;
+}
+
+.delivery-courier-marker {
+    position: absolute;
+    z-index: 2;
+    top: -3px;
+    left: 0;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid #dfe9df;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 3px 8px rgb(25 58 34 / 15%);
+    font-size: 17px;
+    line-height: 1;
+    transform: translateX(-50%);
+    transition: left 900ms cubic-bezier(.2, .75, .3, 1);
+}
+
+.delivery-route-labels {
+    align-items: flex-start;
+    color: #526357;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.delivery-destination {
+    max-width: 68%;
+    text-align: right;
+}
+
+.delivery-courier-name {
+    margin-bottom: 0;
+}
+
+.delivery-courier-name strong {
+    color: #344d39;
+}
+
+.courier-assignment-form {
+    display: grid;
+    min-width: 125px;
+    gap: 5px;
+}
+
+.courier-assignment-form select {
+    max-width: 150px;
+    padding: 6px 8px;
+    border: 1px solid #dce5dc;
+    border-radius: 7px;
+    background: #fff;
+    color: #263b2c;
+    font: inherit;
+}
+
+.courier-assignment-form .order-action-button {
+    justify-self: start;
+}
+
+.order-action-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.return-pickup-form {
+    margin-top: 6px;
+}
+
+.order-action-button-secondary {
+    border: 1px solid #dce5dc;
+    background: #f5f8f4;
+    color: #355641;
+}
+
+.delivery-mode-notice {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border: 1px solid #e6ece5;
+    border-radius: 9px;
+    background: #f7faf6;
+    color: #526357;
+    font-size: 11px;
+}
+
+.courier-task-card {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 17px;
+    border: 1px solid #e5ebe5;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.courier-task-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.courier-task-heading .eyebrow {
+    margin: 0 0 5px;
+}
+
+.courier-task-heading h3,
+.courier-task-heading p:last-child {
+    margin: 0;
+}
+
+.courier-task-heading h3 {
+    color: #263a2d;
+    font-size: 15px;
+}
+
+.courier-task-heading p:last-child,
+.courier-task-address {
+    color: #738078;
+    font-size: 11px;
+}
+
+.courier-task-address {
+    margin: 0;
+}
+
+.courier-task-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.courier-task-actions .order-action-button {
+    padding: 9px 14px;
+}
+
+@media (max-width: 600px) {
+    .delivery-tracker {
+        padding: 11px;
+    }
+
+    .delivery-tracker-order {
+        white-space: nowrap;
+    }
+
+    .courier-task-heading {
+        flex-direction: column;
+    }
+
+    .courier-task-heading .admin-order-status {
+        align-self: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .delivery-route-progress,
+    .delivery-courier-marker {
+        transition: none;
+    }
+}

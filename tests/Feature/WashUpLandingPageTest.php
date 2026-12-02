@@ -15,34 +15,35 @@ class WashUpLandingPageTest extends TestCase
             ->assertSee('Atur penjemputan')
             ->assertSee('washup/css/style.css')
             ->assertSee('washup/js/script.js')
+            ->assertSee('washup/js/booking.js')
+            ->assertSee('mobile-login')
+            ->assertSee('id="menu-toggle-state"', false)
             ->assertSee('HARGA YANG MUDAH DIPAHAMI')
             ->assertSee('WASHUP / PICKUP')
             ->assertSee('Login')
-<<<<<<< HEAD
             ->assertSee(route('login'));
+    }
+
+    public function test_dev_tunnel_forwarded_https_is_used_for_page_assets(): void
+    {
+        $host = 'washup-8000.asse.devtunnels.ms';
+
+        $this->withServerVariables([
+            'HTTP_HOST' => '127.0.0.1:8000',
+            'REMOTE_ADDR' => '127.0.0.1',
+            'HTTP_X_FORWARDED_HOST' => $host,
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+        ])->get('/')
+            ->assertOk()
+            ->assertSee('href="https://'.$host.'/washup/css/style.css"', false)
+            ->assertSee('src="https://'.$host.'/washup/images/laundry-basket.jpg"', false)
+            ->assertSee('href="https://'.$host.'/login"', false);
     }
 
     public function test_admin_dashboard_redirects_guests_to_login(): void
     {
         $this->get(route('admin.dashboard'))
             ->assertRedirect(route('login'));
-=======
-            ->assertSee(route('admin.dashboard'));
-    }
-
-    public function test_admin_dashboard_is_available_as_a_login_placeholder(): void
-    {
-        $this->get(route('admin.dashboard'))
-            ->assertOk()
-            ->assertSee('Dashboard Admin')
-            ->assertSee('prototipe')
-            ->assertSee('admin-dashboard.css')
-            ->assertSee('prefers-reduced-motion')
-            ->assertSee('Ringkasan operasional WashUp')
-            ->assertSee('Perjalanan laundry')
-            ->assertSee('laundry-machines.jpg')
-            ->assertSee('Belum ada pesanan untuk ditampilkan');
->>>>>>> origin/main
     }
 
     public function test_old_cv_customer_question_and_admin_pages_are_not_available(): void

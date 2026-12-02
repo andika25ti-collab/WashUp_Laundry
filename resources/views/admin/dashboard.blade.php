@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
-<<<<<<< HEAD
 @php($adminName = auth()->user()->name)
-=======
->>>>>>> origin/main
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('washup/css/admin-dashboard.css') }}">
+    <link rel="stylesheet" href="{{ asset('washup/css/delivery-tracking.css') }}">
 </head>
 <body>
     <script>
@@ -30,26 +28,21 @@
             </a>
 
             <div class="admin-profile">
-<<<<<<< HEAD
                 <span class="profile-avatar">{{ mb_strtoupper(mb_substr($adminName, 0, 1)) }}</span>
                 <span><strong>{{ $adminName }}</strong><small>Panel pengelola</small></span>
-=======
-                <span class="profile-avatar">A</span>
-                <span><strong>Admin WashUp</strong><small>Panel pengelola</small></span>
->>>>>>> origin/main
             </div>
 
             <p class="sidebar-label">MENU UTAMA</p>
             <nav class="admin-nav" aria-label="Navigasi dashboard">
                 <a class="is-active" href="{{ route('admin.dashboard') }}"><span aria-hidden="true">▦</span> Dashboard</a>
-                <a href="#pesanan"><span aria-hidden="true">▤</span> Pesanan <span class="nav-soon">Segera</span></a>
+                <a href="#pesanan"><span aria-hidden="true">▤</span> Pesanan <span class="nav-soon" id="pending-order-badge">{{ $pendingOrdersCount }} baru</span></a>
                 <a href="#layanan"><span aria-hidden="true">✳</span> Layanan &amp; harga <span class="nav-soon">Segera</span></a>
                 <a href="#pelanggan"><span aria-hidden="true">◎</span> Pelanggan <span class="nav-soon">Segera</span></a>
             </nav>
 
             <div class="sidebar-bottom">
                 <span class="status-dot"></span>
-                Dashboard prototipe
+                Pesanan terhubung
             </div>
         </aside>
 
@@ -58,32 +51,38 @@
                 <a class="back-link" href="{{ route('landing') }}">← <span>Kembali ke website</span></a>
                 <div class="topbar-actions">
                     <span class="topbar-date">{{ now()->translatedFormat('l, d F Y') }}</span>
-<<<<<<< HEAD
                     <span class="topbar-role"><span class="profile-avatar profile-avatar-small">{{ mb_strtoupper(mb_substr($adminName, 0, 1)) }}</span><span><strong>{{ $adminName }}</strong><small>Panel pengelola</small></span></span>
                     <form class="logout-form" method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="logout-button" type="submit">Keluar</button>
                     </form>
-=======
-                    <span class="topbar-role"><span class="profile-avatar profile-avatar-small">A</span><span><strong>Admin WashUp</strong><small>Panel pengelola</small></span></span>
->>>>>>> origin/main
                 </div>
             </header>
 
-            <div class="dashboard-content">
+            <div
+                class="dashboard-content"
+                data-notifications-url="{{ route('admin.orders.notifications') }}"
+                data-last-order-id="{{ $latestOrderId }}"
+            >
                 <div class="prototype-notice" role="status">
                     <span aria-hidden="true">ⓘ</span>
-                    <p><strong>Mode pratinjau.</strong> Dashboard ini masih berupa desain contoh; angka, status, dan pesanan belum terhubung ke data sebenarnya.</p>
+                    <p id="pending-order-notice">
+                        @if($pendingOrdersCount > 0)
+                            <strong>Pesanan baru masuk.</strong> Ada <span id="pending-order-count">{{ $pendingOrdersCount }}</span> pesanan menunggu untuk ditinjau.
+                        @else
+                            <strong>Tidak ada pesanan baru.</strong> Pesanan customer akan muncul di sini saat dikirim.
+                        @endif
+                    </p>
                 </div>
+                @if(session('status'))
+                    <p class="admin-flash" role="status">{{ session('status') }}</p>
+                @endif
+                <div class="admin-toast-region" id="admin-toast-region" aria-live="polite"></div>
 
                 <section class="page-heading">
                     <div>
                         <p class="eyebrow">WASHUP / PUSAT OPERASIONAL</p>
-<<<<<<< HEAD
                         <h1>Selamat datang, {{ $adminName }} <span>✦</span></h1>
-=======
-                        <h1>Selamat datang, Admin <span>✦</span></h1>
->>>>>>> origin/main
                         <p>Semua aktivitas laundry dalam satu tampilan.</p>
                     </div>
                     <a class="pickup-action" href="{{ route('landing') }}#layanan"><span aria-hidden="true">＋</span> Lihat layanan</a>
@@ -116,30 +115,30 @@
                     <article class="stat-card">
                         <span class="stat-icon stat-icon-lime">▤</span>
                         <span class="stat-label">Pesanan hari ini</span>
-                        <strong>—</strong>
-                        <small>Menunggu data terhubung</small>
+                        <strong>{{ $ordersTodayCount }}</strong>
+                        <small>Pesanan masuk hari ini</small>
                         <span class="stat-trend">ORDER</span>
                     </article>
                     <article class="stat-card">
                         <span class="stat-icon stat-icon-peach">◷</span>
-                        <span class="stat-label">Dalam proses</span>
-                        <strong>—</strong>
-                        <small>Status pengerjaan laundry</small>
+                        <span class="stat-label">On Process</span>
+                        <strong>{{ $processingOrdersCount }}</strong>
+                        <small>Sedang dikerjakan</small>
                         <span class="stat-trend">PROSES</span>
                     </article>
                     <article class="stat-card">
                         <span class="stat-icon stat-icon-blue">♧</span>
-                        <span class="stat-label">Pickup &amp; antar</span>
-                        <strong>—</strong>
-                        <small>Jadwal kurir belum tersedia</small>
-                        <span class="stat-trend">KURIR</span>
+                        <span class="stat-label">Pending</span>
+                        <strong id="pending-order-stat">{{ $pendingOrdersCount }}</strong>
+                        <small>Menunggu konfirmasi admin</small>
+                        <span class="stat-trend">BARU</span>
                     </article>
-                    <article class="stat-card" id="pelanggan">
+                    <article class="stat-card">
                         <span class="stat-icon stat-icon-green">◎</span>
-                        <span class="stat-label">Pelanggan aktif</span>
-                        <strong>—</strong>
-                        <small>Menunggu data pelanggan</small>
-                        <span class="stat-trend">PELANGGAN</span>
+                        <span class="stat-label">Finish</span>
+                        <strong>{{ $finishedOrdersCount }}</strong>
+                        <small>Pesanan sudah selesai</small>
+                        <span class="stat-trend">SELESAI</span>
                     </article>
                 </section>
 
@@ -150,7 +149,7 @@
                                 <p class="eyebrow">ALUR PESANAN</p>
                                 <h2>Perjalanan laundry</h2>
                             </div>
-                            <span class="coming-soon"><span class="status-dot"></span> Alur layanan</span>
+                            <span class="coming-soon"><span class="status-dot"></span> <span id="pending-order-panel-count">{{ $pendingOrdersCount }}</span> menunggu</span>
                         </div>
                         <div class="journey-flow" aria-label="Tahapan layanan laundry">
                             <div class="journey-step is-current"><span class="journey-icon">⌖</span><span><strong>Pickup</strong><small>Jemput dari rumah</small></span></div>
@@ -159,12 +158,184 @@
                             <span class="journey-connector"></span>
                             <div class="journey-step"><span class="journey-icon">✦</span><span><strong>Diantar</strong><small>Kembali lebih segar</small></span></div>
                         </div>
-                        <div class="empty-state">
-                            <span class="empty-icon" aria-hidden="true">▤</span>
-                            <span class="empty-state-label">PESANAN TERBARU</span>
-                            <h3>Belum ada pesanan untuk ditampilkan</h3>
-                            <p>Daftar pesanan akan muncul di sini setelah modul pemesanan terhubung.</p>
-                        </div>
+                        @forelse($orders as $order)
+                            @if($loop->first)
+                                <div class="admin-order-table-wrap">
+                                    <table class="admin-order-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Pesanan</th>
+                                                <th>Customer &amp; pickup</th>
+                                                <th>Layanan</th>
+                                                <th>Penyerahan awal</th>
+                                                <th>Status</th>
+                                                <th>Pengambilan akhir</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                            @endif
+                                            <tr>
+                                                <td>#{{ $order->id }}<small>{{ $order->created_at->format('d/m/Y H:i') }}</small></td>
+                                                <td>{{ $order->customer_name }}<small>{{ $order->phone }}<br>{{ $order->address }}</small></td>
+                                                <td>{{ $order->service }}</td>
+                                                <td>
+                                                    @if($order->pickup_method === 'courier_pickup')
+                                                        <span class="order-finished-label">Minta dijemput kurir</span>
+                                                    @else
+                                                        <span class="order-finished-label">Pelanggan antar sendiri</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <span class="admin-order-status status-{{ $order->status }}" data-order-status="{{ $order->id }}">
+                                                        @if($order->status === 'pending')
+                                                            Pending
+                                                        @elseif($order->status === 'processing')
+                                                            On Process
+                                                        @else
+                                                            Finish
+                                                        @endif
+                                                    </span>
+                                                    @if($order->status === 'pending' && $order->pickup_method === 'courier_pickup')
+                                                        <small data-pickup-pending="{{ $order->id }}">
+                                                            @if($order->pickup_status === 'received')
+                                                                Pakaian sudah tiba di laundry
+                                                            @elseif($order->pickup_status === 'returning')
+                                                                Pakaian dalam perjalanan menuju laundry
+                                                            @elseif($order->pickup_status === 'in_transit')
+                                                                Kurir sedang menuju alamat jemput
+                                                            @else
+                                                                Menunggu penjemputan kurir
+                                                            @endif
+                                                        </small>
+                                                    @endif
+                                                    @if($order->return_method === 'customer_pickup')
+                                                        <small>Menunggu pelanggan mengambil pakaian bersih</small>
+                                                    @elseif($order->return_method === 'courier_delivery')
+                                                        <small>Pengantaran kembali oleh kurir</small>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if($order->status === 'pending' && $order->pickup_method === 'courier_pickup' && !in_array($order->pickup_status, ['in_transit', 'returning', 'received'], true))
+                                                        @if($couriers->isNotEmpty())
+                                                            <form class="courier-assignment-form" method="POST" action="{{ route('admin.orders.assign-pickup-courier', $order) }}">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <label class="sr-only" for="pickup-courier-{{ $order->id }}">Pilih kurir penjemput untuk pesanan #{{ $order->id }}</label>
+                                                                <select id="pickup-courier-{{ $order->id }}" name="pickup_courier_id" required>
+                                                                    <option value="">Pilih kurir jemput</option>
+                                                                    @foreach($couriers as $courier)
+                                                                        <option value="{{ $courier->id }}" @selected((int) $order->pickup_courier_id === $courier->id)>{{ $courier->name }}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                <button class="order-action-button" type="submit">{{ $order->pickup_courier_id ? 'Ganti kurir' : 'Tugaskan jemput' }}</button>
+                                                            </form>
+                                                        @else
+                                                            <small>Belum ada akun kurir</small>
+                                                        @endif
+                                                    @elseif($order->status === 'finished')
+                                                        @if($order->delivery_status === 'in_transit' || $order->delivery_status === 'delivered')
+                                                            {{ $order->courier?->name ?? 'Kurir' }}
+                                                            <small>{{ $order->delivery_status === 'delivered' ? 'Sudah sampai' : 'Sedang mengantar' }}</small>
+                                                        @else
+                                                            @if($couriers->isNotEmpty())
+                                                                <form class="courier-assignment-form" method="POST" action="{{ route('admin.orders.set-return-method', $order) }}">
+                                                                    @csrf
+                                                                    @method('PATCH')
+                                                                    <input type="hidden" name="return_method" value="courier_delivery">
+                                                                    <label class="sr-only" for="return-courier-{{ $order->id }}">Pilih kurir pengantar untuk pesanan #{{ $order->id }}</label>
+                                                                    <select id="return-courier-{{ $order->id }}" name="courier_id" required>
+                                                                        <option value="">Pilih kurir antar</option>
+                                                                        @foreach($couriers as $courier)
+                                                                            <option value="{{ $courier->id }}" @selected((int) $order->courier_id === $courier->id)>{{ $courier->name }}</option>
+                                                                        @endforeach
+                                                                    </select>
+                                                                    <button class="order-action-button" type="submit">{{ $order->return_method === 'courier_delivery' ? 'Ganti kurir' : 'Pilih antar' }}</button>
+                                                                </form>
+                                                            @else
+                                                                <small>Belum ada akun kurir</small>
+                                                            @endif
+                                                            <form class="return-pickup-form" method="POST" action="{{ route('admin.orders.set-return-method', $order) }}">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <input type="hidden" name="return_method" value="customer_pickup">
+                                                                <button class="order-action-button order-action-button-secondary" type="submit">Tunggu dijemput user</button>
+                                                            </form>
+                                                        @endif
+                                                    @elseif($order->pickup_method === 'courier_pickup')
+                                                        {{ $order->pickupCourier?->name ?? 'Belum ada kurir jemput' }}
+                                                    @else
+                                                        <span class="order-finished-label">Pelanggan antar sendiri</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <div class="order-actions">
+                                                    @if($order->status === 'pending')
+                                                        @if($order->pickup_method === 'courier_pickup' && $order->pickup_status !== 'received')
+                                                            <form method="POST" action="{{ route('admin.orders.advance-status', $order) }}">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <button
+                                                                    class="order-action-button"
+                                                                    type="submit"
+                                                                    data-pickup-accept="{{ $order->id }}"
+                                                                    disabled
+                                                                >Terima setelah tiba di laundry</button>
+                                                            </form>
+                                                        @else
+                                                            <form method="POST" action="{{ route('admin.orders.advance-status', $order) }}">
+                                                                @csrf
+                                                                @method('PATCH')
+                                                                <button class="order-action-button" type="submit">Terima</button>
+                                                            </form>
+                                                        @endif
+                                                    @elseif($order->status === 'processing')
+                                                        <form method="POST" action="{{ route('admin.orders.advance-status', $order) }}">
+                                                            @csrf
+                                                            @method('PATCH')
+                                                            <button class="order-action-button" type="submit">Selesaikan</button>
+                                                        </form>
+                                                    @else
+                                                        <span class="order-finished-label">Selesai</span>
+                                                    @endif
+                                                        <form method="POST" action="{{ route('admin.orders.destroy', $order) }}" onsubmit="return confirm('Hapus pesanan ini secara permanen?')">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button class="order-delete-button" type="submit">Hapus</button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            @if($order->pickup_method === 'courier_pickup' || $order->status === 'finished')
+                                                <tr class="delivery-tracking-table-row">
+                                                    <td colspan="7">
+                                                        @if($order->pickup_method === 'courier_pickup')
+                                                            @include('shared.delivery-tracker', ['order' => $order, 'journey' => 'pickup'])
+                                                        @endif
+                                                        @if($order->status === 'finished' && $order->return_method === 'courier_delivery')
+                                                            @include('shared.delivery-tracker', ['order' => $order, 'journey' => 'delivery'])
+                                                        @elseif($order->status === 'finished' && $order->return_method === 'customer_pickup')
+                                                            <p class="delivery-mode-notice">Pakaian bersih menunggu diambil oleh pelanggan.</p>
+                                                        @elseif($order->status === 'finished')
+                                                            <p class="delivery-mode-notice">Pilih apakah pakaian bersih akan diantar kurir atau diambil pelanggan.</p>
+                                                        @endif
+                                                    </td>
+                                                </tr>
+                                            @endif
+                            @if($loop->last)
+                                        </tbody>
+                                    </table>
+                                </div>
+                                {{ $orders->links() }}
+                            @endif
+                        @empty
+                            <div class="empty-state">
+                                <span class="empty-icon" aria-hidden="true">▤</span>
+                                <span class="empty-state-label">PESANAN TERBARU</span>
+                                <h3>Belum ada pesanan untuk ditampilkan</h3>
+                                <p>Pesanan yang dikirim dari dashboard customer akan muncul di sini.</p>
+                            </div>
+                        @endforelse
                     </article>
 
                     <article class="panel quick-panel">
@@ -220,5 +391,6 @@
             }
         }
     </script>
+    <script src="{{ asset('washup/js/admin-notifications.js') }}" defer></script>
 </body>
 </html>

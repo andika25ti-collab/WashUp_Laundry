@@ -1585,6 +1585,230 @@ footer {
     background: #dce9dd;
 }
 
+.customer-booking {
+    margin-top: 32px;
+    padding: clamp(24px, 4vw, 48px);
+    border-radius: 18px;
+    background: #e4eee0;
+    scroll-margin-top: 24px;
+}
+
+.customer-booking-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 6vw, 72px);
+}
+
+.customer-booking-copy {
+    color: #174e39;
+}
+
+.customer-booking-eyebrow,
+.customer-booking-form-heading {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.customer-booking-copy h2 {
+    margin: 24px 0 18px;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.08;
+}
+
+.customer-booking-copy h2 span {
+    color: #235d46;
+}
+
+.customer-booking-copy > p:not(.customer-booking-eyebrow) {
+    color: #536c5f;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.customer-booking-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    color: #536c5f;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.customer-booking-detail strong {
+    color: #174e39;
+}
+
+.customer-booking-detail-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    place-items: center;
+    border: 1px solid rgb(23 78 57 / 25%);
+    border-radius: 50%;
+}
+
+.customer-booking-form {
+    padding: clamp(20px, 3vw, 32px);
+    background: #fffdf6;
+    box-shadow: 12px 12px 0 rgb(23 37 33 / 8%);
+}
+
+.customer-booking-form-heading {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e8e4d7;
+    color: #174e39;
+}
+
+.customer-booking-feedback {
+    margin-bottom: 12px;
+    padding: 11px 12px;
+    border-radius: 6px;
+    background: #eaf1e9;
+    color: #174e39;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.customer-booking-feedback-error,
+.customer-booking-field-error {
+    color: #9a3e2e;
+}
+
+.customer-booking-form label {
+    display: block;
+    margin: 13px 0 6px;
+    color: #174e39;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.customer-booking-form input,
+.customer-booking-form textarea,
+.customer-booking-form select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dfe3d8;
+    border-radius: 0;
+    background: #fff;
+    color: #263449;
+    font: inherit;
+    font-size: 13px;
+}
+
+.customer-booking-field-error {
+    display: block;
+    margin-top: 5px;
+    font-size: 11px;
+}
+
+.customer-booking-form textarea {
+    resize: vertical;
+}
+
+.customer-booking-submit {
+    display: flex;
+    width: 100%;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 5px;
+    background: #173d32;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.customer-booking-submit:hover,
+.customer-booking-submit:focus-visible {
+    background: #235d46;
+}
+
+.customer-booking-status {
+    min-height: 18px;
+    margin-top: 10px;
+    color: #9a3e2e;
+    font-size: 11px;
+}
+
+.customer-booking-status:empty {
+    min-height: 0;
+    margin-top: 0;
+}
+
+.customer-booking-privacy {
+    margin-top: 8px;
+    color: #718078;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.order-status,
+.admin-order-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.order-status-pending {
+    background: #fff1d9;
+    color: #936016;
+}
+
+.order-status-processing {
+    background: #e4edf7;
+    color: #315d8a;
+}
+
+.order-status-finished {
+    background: #e3f3e8;
+    color: #287044;
+}
+
+.customer-order-delete-button {
+    min-height: 30px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 6px;
+    background: #fae9e6;
+    color: #a53b2c;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.customer-order-delete-button:hover,
+.customer-order-delete-button:focus-visible {
+    background: #f3d5d0;
+}
+
+@media (max-width: 900px) {
+    .customer-booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-booking-copy h2 {
+        margin-top: 18px;
+    }
+}
+
 @media (max-width: 550px) {
     .dashboard .topbar {
         align-items: flex-start;
@@ -1602,5 +1826,13 @@ footer {
 
     .dashboard .logout-button {
         padding-inline: 10px;
+    }
+
+    .customer-booking {
+        padding: 22px 16px;
+    }
+
+    .customer-booking-form {
+        padding: 20px 16px;
     }
 }

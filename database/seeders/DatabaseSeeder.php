@@ -8,12 +8,9 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-<<<<<<< HEAD
         $this->call([
             AdminUserSeeder::class,
             RoleUserSeeder::class,
         ]);
-=======
->>>>>>> origin/main
     }
 }
